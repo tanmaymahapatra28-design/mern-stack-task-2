@@ -26,4 +26,40 @@ router.get("/tasks", async (req, res) => {
   }
 });
 
+// Update Task
+router.put("/update/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { text } = req.body;
+
+    const updatedTask = await Task.findByIdAndUpdate(
+      id,
+      { text },
+      { new: true }
+    );
+
+    res.json(updatedTask);
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+});
+
+// Delete Task
+router.delete("/delete/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    await Task.findByIdAndDelete(id);
+
+    res.json({
+      message: "Task deleted successfully",
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+});
 export default router;
